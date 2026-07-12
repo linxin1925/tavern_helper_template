@@ -577,6 +577,12 @@ async function submit() {
   d.主角.性别 = form.性别;
   d.主角.出身 = (form.出身 === '其他' ? (form.自定义出身 || '其他') : form.出身) as any;
   d.主角.背景简述 = form.背景简述;
+  // 同步存储到 chat 变量，供出身选择器可靠读取（避免消息解析）
+  try {
+    const cv = getVariables({ type: 'chat' });
+    _.set(cv, '角色创建_出身', d.主角.出身);
+    replaceVariables(cv, { type: 'chat' });
+  } catch (e) { /* ignore */ }
   for (const attr of 五大属性) {
     d.主角.属性[attr] = form.属性[attr];
   }

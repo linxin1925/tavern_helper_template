@@ -6,10 +6,11 @@
  *  2. 等待 Mvu 就绪
  */
 
+import 'https://testingcf.jsdelivr.net/gh/MagicalAstrogy/MagVarUpdate/artifact/bundle.js';
+import { registerMvuSchema } from 'https://testingcf.jsdelivr.net/gh/StageDog/tavern_resource/dist/util/mvu_zod.js';
 import { Schema } from '../../schema';
 
-$(async () => {
-  await waitGlobalInitialized('Mvu');
-  registerVariableSchema(Schema, { type: 'message' });
-  console.info('[Cyberpunk2077 MVU] Schema registered');
+$(() => {
+  registerMvuSchema(Schema);
+  console.info('[Cyberpunk2077] Schema registered via registerMvuSchema');
 });

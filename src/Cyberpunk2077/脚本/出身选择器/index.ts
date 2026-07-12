@@ -79,25 +79,37 @@ function 加载anchor表(): Record<string, any> {
   return _.get(data, '_anchors', {});
 }
 
-/** 识别玩家选择的出身 */
-function 识别出身(玩家输入: string): { anchor: string; 显示名: string } | null {
-  // 优先匹配具体出身
-  for (const { 关键词, anchor, 显示名 } of 出身识别表) {
-    if (关键词.test(玩家输入)) {
-      return { anchor, 显示名 };
-    }
+/** 从 chat 变量中读取出身（App.vue 在发送消息前写入 _角色创建_出身） */
+function 读取已设定的出身(): string | null {
+  try {
+    const cv = getVariables({ type: 'chat' });
+    return _.get(cv, '角色创建_出身') || null;
+  } catch (e) {
+    return null;
   }
-  // 自定义出身兜底
-  if (自定义识别.test(玩家输入)) {
-    return { anchor: '存档_其他', 显示名: '其他（自定义）' };
-  }
-  return null;
 }
 
-/** 识别玩家选择的战斗风格（找不到时返回 null，表示沿用出身的默认基础技能） */
+/** 根据出身名匹配 initvar 锚点（不在表格中→自定义） */
+function 识别出身(): { anchor: string; 显示名: string } | null {
+  const 出身名 = 读取已设定的出身();
+  if (!出身名) return null;
+
+  // 匹配预定义出身关键词 → 用对应锚点
+  for (const { 关键词, anchor } of 出身识别表) {
+    if (关键词.test(出身名)) {
+      return { anchor, 显示名: 出身名 };
+    }
+  }
+  // 不匹配任何预定义 → 自定义出身
+  return { anchor: '存档_其他', 显示名: 出身名 };
+}
+
+/** 识别玩家选择的战斗风格（在所有行中找含"战斗风格："的行） */
 function 识别战斗风格(玩家输入: string): { anchor: string; 显示名: string } | null {
+  const 行 = 玩家输入.split('\n').find(l => /战斗风格[:：]/.test(l));
+  if (!行) return null;
   for (const { 关键词, anchor, 显示名 } of 战斗风格识别表) {
-    if (关键词.test(玩家输入)) {
+    if (关键词.test(行)) {
       return { anchor, 显示名 };
     }
   }
@@ -158,6 +170,8 @@ async function 覆写出身(出身anchor: string, 风格anchor: string | null, �
     }
   }
   _.set(mvu_data, 'stat_data', 新stat);
+  // 将实际出身名写入变量（覆盖存档锚点中的默认值）
+  _.set(mvu_data, 'stat_data.主角.出身', 显示名);
   _.set(mvu_data, 'stat_data.$flag.出身已选定', true);
   await Mvu.replaceMvuData(mvu_data, { type: 'message', message_id: 0 });
 
@@ -292,13 +306,10 @@ async function 处理玩家消息(message_id: number): Promise<void> {
   }
   const 玩家输入 = messages[0].message ?? '';
 
-  // 识别出身
-  const 出身结果 = 识别出身(玩家输入);
+  // 识别出身：直接从 msg0 变量读取（App.vue 已在发送前写入）
+  const 出身结果 = 识别出身();
   if (!出身结果) {
-    console.warn('[出身选择器] 无法识别出身，玩家输入:', 玩家输入.slice(0, 100));
-    toastr.warning('未识别到出身关键词，将沿用默认初始值。可手动重发"我是「街头之子」V"等明确选项。', '出身选择器', {
-      timeOut: 6000,
-    });
+    console.warn('[出身选择器] 无法读取已设定的出身');
     return;
   }
 
