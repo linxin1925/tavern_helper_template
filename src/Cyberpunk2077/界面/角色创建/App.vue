@@ -577,26 +577,18 @@ async function submit() {
   d.主角.性别 = form.性别;
   d.主角.出身 = (form.出身 === '其他' ? (form.自定义出身 || '其他') : form.出身) as any;
   d.主角.背景简述 = form.背景简述;
-  // 同步存储到 chat 变量，供出身选择器可靠读取（避免消息解析）
+  // 同步存储到 chat 变量（合并在一次写入中，避免异步竞态）
   try {
     const cv = getVariables({ type: 'chat' });
     _.set(cv, '角色创建_出身', d.主角.出身);
+    if (是自定义出身.value && 装备生成.状态 === 'ok' && 装备生成.数据) {
+      _.set(cv, '角色创建_自定义装备包', _.cloneDeep(装备生成.数据));
+      console.log('[角色创建] 出身 + 自定义装备包已写入 chat');
+    }
     replaceVariables(cv, { type: 'chat' });
   } catch (e) { /* ignore */ }
   for (const attr of 五大属性) {
     d.主角.属性[attr] = form.属性[attr];
-  }
-
-  // 1.5 若是自定义出身且 AI 已生成装备包，写入 chat 变量（可靠通道）
-  if (是自定义出身.value && 装备生成.状态 === 'ok' && 装备生成.数据) {
-    try {
-      const cvEquip = getVariables({ type: 'chat' });
-      _.set(cvEquip, '角色创建_自定义装备包', _.cloneDeep(装备生成.数据));
-      replaceVariables(cvEquip, { type: 'chat' });
-      console.log('[角色创建] 自定义装备包已写入 chat 变量', Object.keys(装备生成.数据));
-    } catch (e) {
-      console.warn('[角色创建] 写入装备包到 chat 变量失败', e);
-    }
   }
 
   // 2. 自动发送一条玩家消息触发 AI 第一轮叙述
