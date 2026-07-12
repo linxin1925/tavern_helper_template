@@ -90,6 +90,41 @@ $(async () => {
         command.args[0] = fixed;
       }
     });
+
+    // ---- 拦截 record 对象的 insert/remove ----
+    // MVU 框架对 z.record() 类型拒绝 insert/remove 操作
+    // 在此手动应用并移除 command，绕过框架校验
+    const recordPatterns = [
+      /^\/世界\/近期事务\/[^/]+$/,
+      /^\/主角\/状态\/状态效果\/[^/]+$/,
+      /^\/物品栏\/[^/]+$/,
+      /^\/任务列表\/[^/]+$/,
+      /^\/关系网\/[^/]+$/,
+      /^\/同伴列表\/[^/]+$/,
+    ];
+    for (let i = commands.length - 1; i >= 0; i--) {
+      const cmd = commands[i];
+      const path = cmd.args?.[0];
+      if (typeof path !== 'string') continue;
+      if (!recordPatterns.some(p => p.test(path))) continue;
+
+      const stat = _.get(variables, 'stat_data');
+      if (!stat) continue;
+      const lodashPath = path.slice(1); // remove leading '/'
+
+      const isInsert = cmd.args.length >= 2 && _.get(stat, lodashPath) === undefined;
+      const isRemove = cmd.args.length === 1 && _.get(stat, lodashPath) !== undefined;
+
+      if (isInsert) {
+        _.set(stat, lodashPath, cmd.args[1]);
+        commands.splice(i, 1);
+        console.info(`[变量兜底] record insert（绕过框架）: ${path}`);
+      } else if (isRemove) {
+        _.unset(stat, lodashPath);
+        commands.splice(i, 1);
+        console.info(`[变量兜底] record remove（绕过框架）: ${path}`);
+      }
+    }
   });
 
   // ============================================================

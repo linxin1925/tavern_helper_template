@@ -7,7 +7,8 @@
  *  - 所有 z.object 与其字段均 .prefault
  *  - 固定键使用 z.record(z.enum([...]), ...)
  *  - 动态键（物品/技能等）使用 z.record(z.string(), ...)
- *  - 禁用 z.passthrough / z.strict
+ *  - 固定键对象禁用 z.passthrough / z.strict
+ *  - 动态键对象（物品/任务/关系等）须显式标记为可扩展
  *  - 衍生字段以 `$` 前缀标识（如 $综合症等级）
  */
 
