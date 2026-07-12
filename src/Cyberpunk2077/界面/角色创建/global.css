@@ -1,0 +1,23 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --c-bg: #0d0d0d;
+  --c-surface: #1a1a1a;
+  --c-border: #2a2a2a;
+  --c-primary: #fcee0a;
+  --c-primary-dim: #c4b800;
+  --c-cyan: #00e5ff;
+  --c-red: #ff0044;
+  --c-green: #39ff14;
+  --c-text: #e8e8e8;
+  --c-text-dim: #707070;
+  --c-text-bright: #ffffff;
+  --font-cyber: 'Rajdhani', 'Orbitron', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Noto Sans Mono', monospace;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700&display=swap');

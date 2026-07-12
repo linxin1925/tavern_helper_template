@@ -1,0 +1,45 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* 赛博朋克 2077 黄黑配色 */
+  --c-bg: #0d0d0d;
+  --c-panel: rgba(13, 13, 13, 0.95);
+  --c-surface: #1a1a1a;
+  --c-border: #2a2a2a;
+  --c-border-glow: #fcee0a33;
+
+  /* 主色调：黄+黑 */
+  --c-primary: #fcee0a;
+  --c-primary-dim: #c4b800;
+  --c-accent: #00e5ff;
+
+  /* 霓虹色 */
+  --c-cyan: #00e5ff;
+  --c-magenta: #ff2dd4;
+  --c-yellow: #fcee0a;
+  --c-green: #39ff14;
+  --c-red: #ff0044;
+  --c-orange: #ff6b00;
+
+  /* 文字 */
+  --c-text: #e8e8e8;
+  --c-text-dim: #707070;
+  --c-text-bright: #ffffff;
+
+  /* 稀有度 */
+  --c-rarity-common: #94a3b8;
+  --c-rarity-uncommon: #22c55e;
+  --c-rarity-rare: #3b82f6;
+  --c-rarity-epic: #a855f7;
+  --c-rarity-legendary: #f59e0b;
+
+  /* 字体 */
+  --font-cyber: 'Rajdhani', 'Orbitron', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Noto Sans Mono', monospace;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700&display=swap');

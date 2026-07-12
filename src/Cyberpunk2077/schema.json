@@ -1,0 +1,647 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "default": {},
+  "type": "object",
+  "properties": {
+    "世界": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "当前时间": {
+          "default": "2077年9月14日 18:00",
+          "type": "string"
+        },
+        "当前地点": {
+          "default": "夜之城·瓦特森区",
+          "type": "string"
+        },
+        "天气": {
+          "default": "霓虹微雨",
+          "type": "string"
+        },
+        "近期事务": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "description": "事务名"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "description": "事务描述"
+          }
+        }
+      }
+    },
+    "主角": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "姓名": {
+          "default": "V",
+          "type": "string"
+        },
+        "性别": {
+          "default": "未指定",
+          "type": "string"
+        },
+        "出身": {
+          "default": "街头之子",
+          "type": "string",
+          "enum": [
+            "街头之子",
+            "流浪者",
+            "公司人",
+            "NCPD警员",
+            "荒坂职员",
+            "康陶职员",
+            "军用科技职员",
+            "政府职员",
+            "新美国特工",
+            "中间人",
+            "网络潜客",
+            "雇佣兵",
+            "其他"
+          ]
+        },
+        "背景简述": {
+          "default": "",
+          "type": "string"
+        },
+        "属性": {
+          "default": {
+            "肉体": 3,
+            "反应": 3,
+            "技术": 3,
+            "智力": 3,
+            "冷静": 3
+          },
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "肉体",
+              "反应",
+              "技术",
+              "智力",
+              "冷静"
+            ]
+          },
+          "additionalProperties": {
+            "default": 3,
+            "type": "number"
+          },
+          "required": [
+            "肉体",
+            "反应",
+            "技术",
+            "智力",
+            "冷静"
+          ]
+        },
+        "技能": {
+          "default": {
+            "近战": 0,
+            "枪械": 0,
+            "狙击": 0,
+            "霰弹枪": 0,
+            "工程学": 0,
+            "制造": 0,
+            "快速黑客": 0,
+            "入侵": 0,
+            "运动": 0,
+            "潜行": 0,
+            "冷血": 0,
+            "街头智慧": 0
+          },
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "近战",
+              "枪械",
+              "狙击",
+              "霰弹枪",
+              "工程学",
+              "制造",
+              "快速黑客",
+              "入侵",
+              "运动",
+              "潜行",
+              "冷血",
+              "街头智慧"
+            ]
+          },
+          "additionalProperties": {
+            "default": 0,
+            "type": "number"
+          },
+          "required": [
+            "近战",
+            "枪械",
+            "狙击",
+            "霰弹枪",
+            "工程学",
+            "制造",
+            "快速黑客",
+            "入侵",
+            "运动",
+            "潜行",
+            "冷血",
+            "街头智慧"
+          ]
+        },
+        "状态": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "生命值": {
+              "default": 100,
+              "$ref": "#/$defs/__schema0"
+            },
+            "护甲值": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "耐力值": {
+              "default": 100,
+              "$ref": "#/$defs/__schema0"
+            },
+            "精神压力": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "义体综合症倾向": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "通缉等级": {
+              "default": "无",
+              "type": "string",
+              "enum": [
+                "无",
+                "治安关注",
+                "正在通缉",
+                "MaxTac出动"
+              ]
+            },
+            "当前姿态": {
+              "default": "放松",
+              "type": "string"
+            },
+            "状态效果": {
+              "default": {},
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "description": "状态名"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "description": "状态描述"
+              }
+            }
+          }
+        },
+        "义体栏": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "装备栏": {
+          "$ref": "#/$defs/__schema2"
+        }
+      }
+    },
+    "钱包": {
+      "default": {},
+      "type": "object",
+      "properties": {
+        "欧元币": {
+          "default": 500,
+          "type": "number"
+        },
+        "街头声望": {
+          "default": 0,
+          "type": "number"
+        },
+        "荣誉值": {
+          "default": 0,
+          "type": "number"
+        }
+      }
+    },
+    "物品栏": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "物品名"
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "分类": {
+            "default": "杂物",
+            "type": "string",
+            "enum": [
+              "消耗品",
+              "弹药",
+              "任务物品",
+              "制造材料",
+              "黑客程序",
+              "衣物",
+              "杂物"
+            ]
+          },
+          "稀有度": {
+            "default": "普通",
+            "type": "string",
+            "enum": [
+              "普通",
+              "非凡",
+              "稀有",
+              "史诗",
+              "传奇"
+            ]
+          },
+          "描述": {
+            "default": "",
+            "type": "string"
+          },
+          "数量": {
+            "default": 1,
+            "type": "number"
+          }
+        }
+      }
+    },
+    "关系网": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "NPC名"
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "阵营": {
+            "default": "中立",
+            "type": "string"
+          },
+          "关系值": {
+            "default": 0,
+            "type": "number"
+          },
+          "身份": {
+            "default": "",
+            "type": "string"
+          },
+          "描述": {
+            "default": "",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "任务列表": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "任务名"
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "类型": {
+            "default": "支线",
+            "type": "string",
+            "enum": [
+              "主线",
+              "支线",
+              "中间人委托",
+              "流浪委托",
+              "每日",
+              "临时"
+            ]
+          },
+          "说明": {
+            "default": "",
+            "type": "string"
+          },
+          "目标": {
+            "default": "",
+            "type": "string"
+          },
+          "奖励": {
+            "default": "",
+            "type": "string"
+          },
+          "失败后果": {
+            "default": "",
+            "type": "string"
+          },
+          "状态": {
+            "default": "进行中",
+            "type": "string",
+            "enum": [
+              "进行中",
+              "已完成",
+              "已失败",
+              "已放弃"
+            ]
+          },
+          "$time": {
+            "default": 1780049920860,
+            "type": "number"
+          }
+        }
+      }
+    },
+    "同伴列表": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "description": "同伴名"
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "身份": {
+            "default": "",
+            "type": "string"
+          },
+          "阵营": {
+            "default": "中立",
+            "type": "string"
+          },
+          "描述": {
+            "default": "",
+            "type": "string"
+          },
+          "状态": {
+            "default": {},
+            "type": "object",
+            "properties": {
+              "生命值": {
+                "default": 100,
+                "$ref": "#/$defs/__schema0"
+              },
+              "护甲值": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "当前姿态": {
+                "default": "跟随",
+                "type": "string"
+              },
+              "状态效果": {
+                "default": {},
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "description": "状态名"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "description": "状态描述"
+                }
+              }
+            }
+          },
+          "装备栏": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "义体栏": {
+            "$ref": "#/$defs/__schema1"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "__schema0": {
+      "default": 0,
+      "type": "number"
+    },
+    "__schema1": {
+      "default": {
+        "操作系统": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "神经系统": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "骨骼": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "循环系统": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "免疫系统": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "皮下组织": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "手部": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "手臂": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        },
+        "腿部": {
+          "名称": "空槽",
+          "等级": "普通",
+          "描述": "未安装",
+          "状态": "空置"
+        }
+      },
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "操作系统",
+          "神经系统",
+          "骨骼",
+          "循环系统",
+          "免疫系统",
+          "皮下组织",
+          "手部",
+          "手臂",
+          "腿部"
+        ]
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "名称": {
+            "default": "未知义体",
+            "type": "string"
+          },
+          "等级": {
+            "default": "普通",
+            "type": "string",
+            "enum": [
+              "普通",
+              "非凡",
+              "稀有",
+              "史诗",
+              "传奇"
+            ]
+          },
+          "描述": {
+            "default": "",
+            "type": "string"
+          },
+          "状态": {
+            "default": "正常",
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "操作系统",
+        "神经系统",
+        "骨骼",
+        "循环系统",
+        "免疫系统",
+        "皮下组织",
+        "手部",
+        "手臂",
+        "腿部"
+      ]
+    },
+    "__schema2": {
+      "default": {
+        "主武器": {
+          "名称": "空手",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        },
+        "副武器": {
+          "名称": "空手",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        },
+        "近战武器": {
+          "名称": "空手",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        },
+        "头部": {
+          "名称": "无",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        },
+        "身体": {
+          "名称": "无",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        },
+        "脚部": {
+          "名称": "无",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        },
+        "饰品一": {
+          "名称": "无",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        },
+        "饰品二": {
+          "名称": "无",
+          "稀有度": "普通",
+          "描述": "未装备",
+          "状态": "空置"
+        }
+      },
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "enum": [
+          "主武器",
+          "副武器",
+          "近战武器",
+          "头部",
+          "身体",
+          "脚部",
+          "饰品一",
+          "饰品二"
+        ]
+      },
+      "additionalProperties": {
+        "default": {},
+        "type": "object",
+        "properties": {
+          "名称": {
+            "default": "无",
+            "type": "string"
+          },
+          "稀有度": {
+            "default": "普通",
+            "type": "string",
+            "enum": [
+              "普通",
+              "非凡",
+              "稀有",
+              "史诗",
+              "传奇"
+            ]
+          },
+          "描述": {
+            "default": "",
+            "type": "string"
+          },
+          "状态": {
+            "default": "良好",
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "主武器",
+        "副武器",
+        "近战武器",
+        "头部",
+        "身体",
+        "脚部",
+        "饰品一",
+        "饰品二"
+      ]
+    }
+  }
+}

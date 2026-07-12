@@ -1,0 +1,22 @@
+
+<div class="cp-update-wrap">
+<style>
+.custom-cp-update-wrap{margin:8px 0;font-family:'Rajdhani','Orbitron','Microsoft YaHei',sans-serif;}
+.custom-cp-update-wrap details.custom-cp-update{position:relative;background:linear-gradient(135deg,#0a0e16 0%,#11161f 100%)!important;border:1px solid #fcee0a;border-left:4px solid #fcee0a;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));padding:0;overflow:hidden;box-shadow:0 0 12px rgba(252,238,10,.15),inset 0 0 24px rgba(252,238,10,.04);}
+.custom-cp-update-wrap details.custom-cp-update::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#fcee0a 0 8px,transparent 8px 14px);opacity:.6;z-index:1;}
+.custom-cp-update-wrap details.custom-cp-update > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;color:#fcee0a;font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 6px rgba(252,238,10,.4);user-select:none;background:linear-gradient(90deg,rgba(252,238,10,.08),transparent 70%);}
+.custom-cp-update-wrap details.custom-cp-update > summary::-webkit-details-marker{display:none;}
+.custom-cp-update-wrap details.custom-cp-update > summary::before{content:"";width:0;height:0;border-left:7px solid #fcee0a;border-top:5px solid transparent;border-bottom:5px solid transparent;transition:transform .2s ease;filter:drop-shadow(0 0 3px rgba(252,238,10,.6));flex-shrink:0;}
+.custom-cp-update-wrap details.custom-cp-update[open] > summary::before{transform:rotate(90deg);}
+.custom-cp-update-wrap details.custom-cp-update > summary::after{content:"// SYS_VAR_PATCH";margin-left:auto;font-size:.7rem;color:#c4b800;letter-spacing:.1em;opacity:.7;}
+.custom-cp-update-wrap details.custom-cp-update.custom-loading > summary{animation:cpPulse 1.2s ease-in-out infinite;}
+@keyframes cpPulse{0%,100%{text-shadow:0 0 4px rgba(252,238,10,.3);}50%{text-shadow:0 0 14px rgba(252,238,10,.9),0 0 20px rgba(252,238,10,.5);}}
+.custom-cp-update-wrap details.custom-cp-update[open] > *:not(summary){padding:10px 14px 12px;border-top:1px dashed rgba(252,238,10,.25);color:#d3d8e0;font-family:'JetBrains Mono','Consolas',monospace;font-size:.78rem;line-height:1.55;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(252,238,10,.02) 22px 23px);}
+.custom-cp-update-wrap details.custom-cp-update pre{background:rgba(252,238,10,.04)!important;border:1px solid rgba(252,238,10,.15)!important;border-radius:0!important;color:#e5e9ef!important;padding:8px 10px!important;}
+.custom-cp-update-wrap details.custom-cp-update code{color:#fcee0a;}
+</style>
+<details class="cp-update">
+<summary>变量更新情况</summary>
+$1
+</details>
+</div>

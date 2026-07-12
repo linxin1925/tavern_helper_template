@@ -1,0 +1,46 @@
+---
+变量输出格式:
+  rule:
+    - you must output the variable update commands at the end of your reply, inside a fenced code block (```)
+    - one command per line, format: _.set(stat_data, '/path/to/field', value)
+    - to delete a field: _.unset(stat_data, '/path/to/field')
+    - the path must use `/` as separator (JSON Pointer standard), not `.`
+    - numeric fields: set the final value directly (no delta/incr operation)
+    - after the closing ``` of the update block, you MUST output `<StatusPlaceHolderImpl/>` on a new line
+
+  # ====== 硬约束 ======
+  hard_constraints:
+    insert_全字段:
+      - "插入一个新对象（新物品/新关系/新任务/新同伴）时，value 必须包含『变量更新规则』中该节点 type 定义的全部字段，缺一不可"
+      - "例：insert 一条新任务时，value 必须同时给 类型/说明/目标/奖励/失败后果/状态/_time 七个字段；缺任一项视为无效"
+      - "例：insert 一名同伴时，value 必须同时给 身份/阵营/描述/状态/装备栏/义体栏，且装备栏 8 槽、义体栏 9 槽全部到位（未知装备填\"未知\"占位）"
+    insert_非空:
+      - "value 不得是 `{}` 或 `[]` 空容器；map / record 类型至少给 1 个有效 key；array 类型至少给 1 个元素"
+      - "若节点有最小数量约束（如『同伴的装备栏 8 槽』），按该约束给齐"
+    range_截断:
+      - "数值超出『变量更新规则』中声明的 range 时，按上下限自动截断后再写入（例：生命值 range 0~100，写入 -20 时实际写 0；写入 150 时实际写 100）"
+    路径合法:
+      - "path 使用 `/` 作为分隔符（JSON Pointer 标准），不要使用 `.`"
+      - "key 中若包含 `/` 必须转义为 `~1`，包含 `~` 必须转义为 `~0`（RFC 6901）"
+      - "禁止生成空字符串 key 或包含纯空白的 key（如 `/任务列表/`、`/任务列表/   `）"
+
+  format: |-
+    You must output the following two parts at the end of your reply, in order:
+
+    Part 1: Variable Update Code Block
+    ```
+    _.set(stat_data, '/世界/当前时间', '2077年9月14日 03:00')
+    _.set(stat_data, '/世界/天气', '酸雨')
+    _.set(stat_data, '/主角/状态/生命值', 85)
+    _.set(stat_data, '/主角/状态/精神压力', 30)
+    _.unset(stat_data, '/世界/近期事务/过期的事情')
+    ```
+
+    Part 2: Status Bar Placeholder
+    <StatusPlaceHolderImpl/>
+
+    Analysis instructions (do NOT output as XML, use these as reasoning guidelines):
+    - calculate time passed based on the scene's progression
+    - analyze every variable based on its corresponding `check`, according only to current reply instead of previous plots
+    - companion check: list every NPC present in the same scene as the protagonist; for each one, decide: already in 同伴列表? → update status/hp/armor if changed. NOT in 同伴列表 yet but traveling/fighting together? → must insert with full 装备栏 (8 slots) and 义体栏 (9 slots). No NPC traveling together? → no action needed.
+    - all variable updates must be consistent with the narrative in your reply

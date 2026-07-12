@@ -1,0 +1,20 @@
+{
+  "说明": "部署模式配置。发布前将 mode 改为 production，填入 GitHub 信息后运行 node 部署切换.mjs",
+  "mode": "production",
+  "development": {
+    "baseUrl": "http://localhost:9876"
+  },
+  "production": {
+    "githubUser": "linxin1925",
+    "githubRepo": "tavern_helper_template",
+    "baseUrl": "https://testingcf.jsdelivr.net/gh/linxin1925/tavern_helper_template/dist"
+  },
+  "paths": {
+    "界面/角色创建": "Cyberpunk2077/界面/角色创建/index.html",
+    "界面/状态栏": "Cyberpunk2077/界面/状态栏/index.html",
+    "脚本/MVU": "Cyberpunk2077/脚本/MVU/index.js",
+    "脚本/出身选择器": "Cyberpunk2077/脚本/出身选择器/index.js",
+    "脚本/变量兜底": "Cyberpunk2077/脚本/变量兜底/index.js",
+    "脚本/状态栏加载": "Cyberpunk2077/脚本/状态栏加载/index.js"
+  }
+}

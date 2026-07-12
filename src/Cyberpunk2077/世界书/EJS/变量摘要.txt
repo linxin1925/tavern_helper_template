@@ -1,0 +1,72 @@
+<%
+var lines = [];
+var ok = false;
+
+// Try YAML path first (SillyTavern has YAML global)
+if (typeof YAML !== 'undefined') {
+  try {
+    var raw = '{{format_message_variable::stat_data}}';
+    // escape backslashes and single quotes in the YAML string
+    raw = raw.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    var stat = YAML.parse(raw);
+    if (stat && stat.主角) {
+      var z = stat.主角;
+      var q = stat.钱包 || {};
+      var zt = z.状态 || {};
+
+      lines.push('[' + (z.姓名||'?') + '] ' + (z.出身||'?') + ' | E$' + (q.欧元币||0) + ' | 声望' + (q.街头声望||0) + '/50 | 荣誉' + (q.荣誉值||0));
+      lines.push('HP ' + (zt.生命值||0) + ' | 护甲 ' + (zt.护甲值||0) + ' | 耐力 ' + (zt.耐力值||0) + ' | 精神 ' + (zt.精神压力||0) + ' | 义体 ' + (zt.义体综合症倾向||0));
+      if (zt.通缉等级 && zt.通缉等级 !== '无') lines.push('!! 通缉: ' + zt.通缉等级);
+      if (zt.$狂暴警告) lines.push('!! 义体综合症: ' + (zt.$综合症等级||'濒临狂暴'));
+
+      var zb = z.装备栏 || {};
+      var eList = [];
+      Object.keys(zb).forEach(function(k) {
+        var v = zb[k];
+        if (v && v.名称 && v.名称 !== '空手' && v.名称 !== '无') eList.push(k + ':' + v.名称);
+      });
+      if (eList.length) lines.push('装备: ' + eList.join(' | '));
+
+      var yt = z.义体栏 || {};
+      var cList = [];
+      Object.keys(yt).forEach(function(k) {
+        var v = yt[k];
+        if (v && v.名称 && v.名称 !== '空槽') cList.push(k + ':' + v.名称);
+      });
+      if (cList.length) lines.push('义体: ' + cList.join(' | '));
+
+      var tb = stat.同伴列表 || {};
+      var pList = [];
+      Object.keys(tb).forEach(function(k) {
+        var v = tb[k];
+        if (v && v.状态) {
+          var pose = v.状态['当前姿态'] || '';
+          if (pose !== '离队' && pose !== '已故' && pose !== '失联') {
+            pList.push(k + '(' + pose + ' HP' + (v.状态.生命值||0) + ')');
+          }
+        }
+      });
+      if (pList.length) lines.push('同伴: ' + pList.join(', '));
+
+      var rw = stat.任务列表 || {};
+      var qList = [];
+      Object.keys(rw).forEach(function(k) {
+        var v = rw[k];
+        if (v && v.类型 === '主线' && v.状态 === '进行中') qList.push(k);
+      });
+      if (qList.length) lines.push('主线: ' + qList.join(' | '));
+
+      ok = true;
+    }
+  } catch(e) {
+    // YAML parse failed, fall through to raw dump
+  }
+}
+
+if (!ok) {
+  lines.push('{{format_message_variable::stat_data}}');
+}
+%>
+<status_current_variable>
+<%= lines.join('\n') %>
+</status_current_variable>

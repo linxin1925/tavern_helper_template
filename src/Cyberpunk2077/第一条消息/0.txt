@@ -1,0 +1,11 @@
+```html
+<body>
+<script>
+// 角色创建界面由酒馆助手脚本库中的出身选择器处理
+</script>
+</body>
+```
+
+<opening></opening>
+
+<StatusPlaceHolderImpl/>
