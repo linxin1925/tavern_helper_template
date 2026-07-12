@@ -590,10 +590,9 @@ async function submit() {
   // 1.5 若是自定义出身且 AI 已生成装备包，写入 chat 变量供"出身选择器"读取
   if (是自定义出身.value && 装备生成.状态 === 'ok' && 装备生成.数据) {
     try {
-      await insertOrAssignVariables(
-        { 角色创建_自定义装备包: _.cloneDeep(装备生成.数据) },
-        { type: 'chat' },
-      );
+      const cv2 = getVariables({ type: 'chat' });
+      _.set(cv2, '角色创建_自定义装备包', _.cloneDeep(装备生成.数据));
+      replaceVariables(cv2, { type: 'chat' });
       console.log('[角色创建] 自定义装备包已写入 chat 变量');
     } catch (e) {
       console.warn('[角色创建] 写入装备包到 chat 变量失败', e);
