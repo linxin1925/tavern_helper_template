@@ -55,7 +55,7 @@ const 世界 = z
     当前时间: z.string().prefault('2077年9月14日 18:00'),
     当前地点: z.string().prefault('夜之城·瓦特森区'),
     天气: z.string().prefault('霓虹微雨'),
-    近期事务: z.record(z.string().describe('事务名'), z.string().describe('事务描述')).prefault({}),
+    近期事务: z.record(z.string().describe('事务名'), z.string().describe('事务描述')),
   })
   .prefault({});
 
@@ -85,8 +85,7 @@ const 主角状态 = z
     通缉等级: z.enum(通缉等级).prefault('无'),
     当前姿态: z.string().prefault('放松'),
     状态效果: z
-      .record(z.string().describe('状态名'), z.string().describe('状态描述'))
-      .prefault({}),
+      .record(z.string().describe('状态名'), z.string().describe('状态描述')),
   })
   .prefault({})
   .transform(data => {
@@ -190,7 +189,6 @@ const 物品条目 = z
 /** 物品栏（动态键，数量 <= 0 自动移除） */
 const 物品栏 = z
   .record(z.string().describe('物品名'), 物品条目)
-  .prefault({})
   .transform(data => _.pickBy(data, ({ 数量 }) => 数量 > 0));
 
 /** NPC 关系条目 */
@@ -207,7 +205,7 @@ const 关系条目 = z
   .prefault({});
 
 /** 关系网（动态键，NPC 名 -> 关系条目） */
-const 关系网 = z.record(z.string().describe('NPC名'), 关系条目).prefault({});
+const 关系网 = z.record(z.string().describe('NPC名'), 关系条目);
 
 /** 任务条目 */
 const 任务条目 = z
@@ -223,7 +221,7 @@ const 任务条目 = z
   .prefault({});
 
 /** 任务列表（动态键，任务名 -> 任务条目） */
-const 任务列表 = z.record(z.string().describe('任务名'), 任务条目).prefault({});
+const 任务列表 = z.record(z.string().describe('任务名'), 任务条目);
 
 /** 主角 */
 const 主角 = z
@@ -247,8 +245,7 @@ const 同伴状态 = z
     护甲值: 百分比.prefault(0),
     当前姿态: z.string().prefault('跟随'),
     状态效果: z
-      .record(z.string().describe('状态名'), z.string().describe('状态描述'))
-      .prefault({}),
+      .record(z.string().describe('状态名'), z.string().describe('状态描述')),
   })
   .prefault({});
 
@@ -265,7 +262,7 @@ const 同伴条目 = z
   .prefault({});
 
 /** 同伴列表（动态键，同伴名 -> 同伴条目） */
-const 同伴列表 = z.record(z.string().describe('同伴名'), 同伴条目).prefault({});
+const 同伴列表 = z.record(z.string().describe('同伴名'), 同伴条目);
 
 // ============================================================
 // 顶层 Schema

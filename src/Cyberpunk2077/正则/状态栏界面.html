@@ -1,0 +1,23 @@
+<body>
+<style>
+.cp-hud{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;font-family:'Orbitron','Rajdhani','Microsoft YaHei',sans-serif;font-size:.75rem;align-items:center;}
+.cp-hud .hud-chip{display:flex;align-items:center;gap:4px;padding:3px 8px;background:rgba(252,238,10,.08);border:1px solid rgba(252,238,10,.25);color:#fcce0a;white-space:nowrap;}
+.cp-hud .hud-chip .label{font-size:.6rem;color:rgba(252,238,10,.5);text-transform:uppercase;letter-spacing:1px;}
+.cp-hud .hud-chip .val{font-weight:600;}
+.cp-hud .hud-chip.hp{border-color:rgba(255,0,68,.4);background:rgba(255,0,68,.06);color:#ff4466;}
+.cp-hud .hud-chip.hp .label{color:rgba(255,0,68,.5);}
+.cp-hud .hud-chip.ac{border-color:rgba(0,200,255,.4);background:rgba(0,200,255,.06);color:#0af;}
+.cp-hud .hud-chip.stress{border-color:rgba(200,50,255,.4);background:rgba(200,50,255,.06);color:#c832ff;}
+.cp-hud .hud-chip.wanted{border-color:rgba(255,107,0,.4);background:rgba(255,107,0,.06);color:#ff6b00;}
+.cp-hud .hud-chip.wanted.max{border-color:#ff0044;background:rgba(255,0,68,.1);color:#ff0044;animation:hud-warn .8s infinite;}
+@keyframes hud-warn{50%{box-shadow:0 0 8px rgba(255,0,68,.5);}}
+</style>
+<div class="cp-hud">
+<span class="hud-chip"><span class="label">HP</span><span class="val">{{format_message_variable::主角.状态.生命值}}</span></span>
+<span class="hud-chip ac"><span class="label">AC</span><span class="val">{{format_message_variable::主角.状态.护甲值}}</span></span>
+<span class="hud-chip"><span class="label">€$</span><span class="val">{{format_message_variable::钱包.欧元币}}</span></span>
+<span class="hud-chip stress"><span class="label">压力</span><span class="val">{{format_message_variable::主角.状态.精神压力}}</span></span>
+<span class="hud-chip">&#8902; {{format_message_variable::钱包.街头声望}}/50</span>
+<span class="hud-chip wanted">{{format_message_variable::主角.状态.通缉等级}}</span>
+</div>
+</body>

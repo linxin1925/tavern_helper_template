@@ -81,10 +81,10 @@ const bundleFiles = [
         from: /https?:\/\/[^"'\s]+\/Cyberpunk2077\/脚本\/出身选择器\/index\.js/g,
         to: `${baseUrl}/${config.paths['脚本/出身选择器']}`,
       },
-      // script: 变量兜底
+      // script: 状态栏加载
       {
-        from: /https?:\/\/[^"'\s]+\/Cyberpunk2077\/脚本\/变量兜底\/index\.js/g,
-        to: `${baseUrl}/${config.paths['脚本/变量兜底']}`,
+        from: /https?:\/\/[^"'\s]+\/Cyberpunk2077\/脚本\/状态栏加载\/index\.js(\?v=\d+)?/g,
+        to: `${baseUrl}/${config.paths['脚本/状态栏加载']}`,
       },
     ],
   },
