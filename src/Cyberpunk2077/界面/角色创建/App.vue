@@ -575,10 +575,8 @@ async function submit() {
   const d = store.data;
   d.主角.姓名 = form.姓名 || 'V';
   d.主角.性别 = form.性别;
-  d.主角.出身 = (form.出身 === '其他' ? '其他' : form.出身) as any;
-  d.主角.背景简述 = form.出身 === '其他'
-    ? [form.自定义出身, form.背景简述].filter(Boolean).join('。')
-    : form.背景简述;
+  d.主角.出身 = (form.出身 === '其他' ? (form.自定义出身 || '其他') : form.出身) as any;
+  d.主角.背景简述 = form.背景简述;
   for (const attr of 五大属性) {
     d.主角.属性[attr] = form.属性[attr];
   }
