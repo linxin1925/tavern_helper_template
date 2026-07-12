@@ -176,15 +176,18 @@ def create_text_chunk(keyword, text):
     crc = struct.pack(">I", zlib.crc32(chunk_type + data) & 0xFFFFFFFF)
     return length + chunk_type + data + crc
 
-# Save as PNG using raw chunk injection
-# First save as regular PNG, then we'll inject the iTXt chunk manually
+# Load cover image (512x512 PNG) and embed chara data as tEXt chunk
 import io
 
-# Use PIL to create base PNG
-buf = io.BytesIO()
-img.save(buf, format="PNG")
+# Load pre-made cover image
+cover_path = _script_dir / "头像_新封面.png"
+if cover_path.exists():
+    buf = io.BytesIO(cover_path.read_bytes())
+else:
+    # fallback: use generated image
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
 buf.seek(0)
-
 png_data = buf.read()
 
 # Find position after IEND and insert our iTXt chunk before IEND
