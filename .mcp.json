@@ -1,1 +1,8 @@
-.cursor/mcp.json
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp", "--autoConnect", "--headless=false"]
+    }
+  }
+}

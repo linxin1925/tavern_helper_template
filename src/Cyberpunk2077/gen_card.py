@@ -6,9 +6,11 @@ import struct
 import zlib
 import os
 
-# Load the bundle
-bundle_path = "/Users/zekrom/Documents/tavern_helper_template-main/src/Cyberpunk2077/_bundle.json"
-output_path = "/Users/zekrom/Documents/tavern_helper_template-main/src/Cyberpunk2077/Cyberpunk2077_card.png"
+# Load the bundle (paths relative to this script)
+import pathlib
+_script_dir = pathlib.Path(__file__).parent.resolve()
+bundle_path = _script_dir / "_bundle.json"
+output_path = _script_dir / "Cyberpunk2077_card.png"
 
 with open(bundle_path, "r", encoding="utf-8") as f:
     bundle = json.load(f)
@@ -95,13 +97,18 @@ img = Image.alpha_composite(img, streak)
 
 # ---- Draw "2077" big text ----
 try:
-    font_large = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 140)
-    font_small = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 22)
-    font_medium = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 28)
+    font_large = ImageFont.truetype("C:/Windows/Fonts/impact.ttf", 130)
+    font_small = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 22)
+    font_medium = ImageFont.truetype("C:/Windows/Fonts/impact.ttf", 28)
 except (IOError, OSError):
-    font_large = ImageFont.load_default()
-    font_small = font_large
-    font_medium = font_large
+    try:
+        font_large = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 130)
+        font_small = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 22)
+        font_medium = font_large
+    except (IOError, OSError):
+        font_large = ImageFont.load_default()
+        font_small = font_large
+        font_medium = font_large
 
 # Outer glow for 2077
 text_main = "2077"
@@ -157,15 +164,14 @@ stats_text = "HP 100  |  ARMOR 0  |  STREET CRED 5"
 draw.text((SIZE // 2, 490), stats_text, fill=(40, 40, 60, 120),
           font=font_small, anchor="mm")
 
-# Embed chara data as iTXt chunk (key = "chara")
-def create_itxt_chunk(keyword, text):
-    """Create an iTXt PNG chunk with the given keyword and UTF-8 text."""
-    # iTXt format: keyword null compression_flag null compression_method null language_tag null translated_keyword null text
-    keyword_bytes = keyword.encode("latin-1")
-    text_bytes = text.encode("utf-8")
-    # compression_flag=0 (no compression), compression_method=0 (deflate)
-    data = keyword_bytes + b"\x00\x00\x00\x00\x00" + text_bytes
-    chunk_type = b"iTXt"
+# Embed chara data as tEXt chunk (key = "chara", base64 encoded)
+# tEXt is more widely compatible than iTXt
+import base64
+
+def create_text_chunk(keyword, text):
+    """Create a tEXt PNG chunk with base64-encoded data."""
+    data = keyword.encode("latin-1") + b"\x00" + base64.b64encode(text.encode("utf-8"))
+    chunk_type = b"tEXt"
     length = struct.pack(">I", len(data))
     crc = struct.pack(">I", zlib.crc32(chunk_type + data) & 0xFFFFFFFF)
     return length + chunk_type + data + crc
@@ -199,7 +205,7 @@ def rebuild_png_with_itxt(original_png, keyword, text):
     iend = original_png[pos - 4:]
 
     # Create our iTXt chunk
-    itxt_chunk = create_itxt_chunk(keyword, text)
+    itxt_chunk = create_text_chunk(keyword, text)
 
     return before_iend + itxt_chunk + iend
 
@@ -239,18 +245,14 @@ print(f"\nPNG chunk count: {len(chunks)}")
 chunk_types = [c[0].decode("latin-1") for c in chunks]
 print(f"Chunk types: {chunk_types}")
 
-# Find chara chunk
+# Find chara chunk (tEXt: base64 encoded)
 chara_chunk_data = None
 for ctype, cdata in chunks:
-    if ctype == b"iTXt":
-        # Parse: keyword \x00 compression_flag \x00 compression_method \x00 language \x00 translated_keyword \x00 text
+    if ctype == b"tEXt":
         null_pos = cdata.find(b"\x00")
         kw = cdata[:null_pos].decode("latin-1")
-        rest = cdata[null_pos + 1:]
         if kw == "chara":
-            # Skip compression_flag (1), compression_method (1), language_tag (to next \x00), translated_keyword (to next \x00)
-            parts = rest.split(b"\x00", 4)
-            text_bytes = parts[4] if len(parts) > 4 else parts[-1]
+            text_bytes = base64.b64decode(cdata[null_pos + 1:])
             chara_chunk_data = text_bytes.decode("utf-8")
             break
 
