@@ -7,7 +7,7 @@
   "production": {
     "githubUser": "linxin1925",
     "githubRepo": "tavern_helper_template",
-    "baseUrl": "https://testingcf.jsdelivr.net/gh/linxin1925/tavern_helper_template/dist"
+    "baseUrl": "https://cdn.jsdelivr.net/gh/linxin1925/tavern_helper_template/dist"
   },
   "paths": {
     "界面/角色创建": "Cyberpunk2077/界面/角色创建/index.html",

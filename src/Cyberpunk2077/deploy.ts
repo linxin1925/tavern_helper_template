@@ -6,4 +6,4 @@
  *
  * 当前模式: production
  */
-export const BASE_URL = 'https://testingcf.jsdelivr.net/gh/linxin1925/tavern_helper_template/dist';
+export const BASE_URL = 'https://cdn.jsdelivr.net/gh/linxin1925/tavern_helper_template/dist';
