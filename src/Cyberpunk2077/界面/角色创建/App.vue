@@ -587,20 +587,15 @@ async function submit() {
     d.主角.属性[attr] = form.属性[attr];
   }
 
-  // 1.5 若是自定义出身且 AI 已生成装备包，直接写入 msg0 stat_data
-  //    （出身选择器稍后会覆写 msg0，但混入此处写入的装备）
+  // 1.5 若是自定义出身且 AI 已生成装备包，写入 chat 变量（可靠通道）
   if (是自定义出身.value && 装备生成.状态 === 'ok' && 装备生成.数据) {
     try {
-      if (装备生成.数据.装备栏) d.主角.装备栏 = _.cloneDeep(装备生成.数据.装备栏);
-      if (装备生成.数据.义体栏) {
-        for (const [k, v] of Object.entries(装备生成.数据.义体栏)) {
-          if (v?.名称 && v.名称 !== '空槽') d.主角.义体栏[k] = _.cloneDeep(v);
-        }
-      }
-      if (装备生成.数据.物品栏) d.物品栏 = { ...d.物品栏, ..._.cloneDeep(装备生成.数据.物品栏) };
-      console.log('[角色创建] 自定义装备已直接写入变量');
+      const cvEquip = getVariables({ type: 'chat' });
+      _.set(cvEquip, '角色创建_自定义装备包', _.cloneDeep(装备生成.数据));
+      replaceVariables(cvEquip, { type: 'chat' });
+      console.log('[角色创建] 自定义装备包已写入 chat 变量', Object.keys(装备生成.数据));
     } catch (e) {
-      console.warn('[角色创建] 写入装备到变量失败', e);
+      console.warn('[角色创建] 写入装备包到 chat 变量失败', e);
     }
   }
 
