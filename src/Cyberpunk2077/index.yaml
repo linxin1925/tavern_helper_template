@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://testingcf.jsdelivr.net/gh/StageDog/tavern_sync/dist/schema/character.zh.json
 头像: 头像
 版本: 0.0.1
-作者: ""
-备注: 《赛博朋克 2077》世界观角色卡，支持扮演 V 或自定义 NPC
+作者: linxin1925
+备注: 《赛博朋克 2077》自由出身角色卡。内置 12 套出身 + 8 种战斗风格，实时状态栏追踪属性/义体/装备/任务/同伴。依赖酒馆助手 MVU 框架。首次对话加载角色创建界面。
 
 第一条消息:
   - 文件: 第一条消息/0
