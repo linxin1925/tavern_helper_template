@@ -7,7 +7,7 @@
     <div class="identity">
       <div class="name-row">
         <span class="name">{{ store.data.主角.姓名 }}</span>
-        <span class="origin-badge">{{ store.data.主角.出身 }}</span>
+        <span class="origin-badge"><span class="origin-label">出身</span>{{ store.data.主角.出身 }}</span>
       </div>
       <div class="posture">{{ store.data.主角.状态.当前姿态 }}</div>
     </div>
@@ -119,6 +119,17 @@ const wantedClass = computed(() => {
   font-family: var(--font-cyber);
   text-transform: uppercase;
   letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.origin-label {
+  font-size: 0.6rem;
+  color: var(--c-text-dim);
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .posture {
