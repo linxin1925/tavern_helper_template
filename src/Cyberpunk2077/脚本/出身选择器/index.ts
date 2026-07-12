@@ -169,16 +169,6 @@ async function 覆写出身(出身anchor: string, 风格anchor: string | null, �
       _.set(新stat, '物品栏', 合成物品);
     }
   }
-  // 自定义出身：保留 App.vue 已写入的装备（如果有）
-  if (出身anchor === '存档_其他') {
-    const curEquip = _.get(mvu_data, 'stat_data.主角.装备栏');
-    const curCyber = _.get(mvu_data, 'stat_data.主角.义体栏');
-    const curItems = _.get(mvu_data, 'stat_data.物品栏');
-    if (curEquip && !_.isEmpty(curEquip)) _.merge(新stat.主角.装备栏, curEquip);
-    if (curCyber && !_.isEmpty(curCyber)) _.merge(新stat.主角.义体栏, curCyber);
-    if (curItems && !_.isEmpty(curItems)) 新stat.物品栏 = { ...新stat.物品栏, ...curItems };
-  }
-
   _.set(mvu_data, 'stat_data', 新stat);
   // 将实际出身名写入变量（覆盖存档锚点中的默认值）
   _.set(mvu_data, 'stat_data.主角.出身', 显示名);
