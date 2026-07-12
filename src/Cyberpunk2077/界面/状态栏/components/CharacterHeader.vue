@@ -7,25 +7,29 @@
     <div class="identity">
       <div class="name-row">
         <span class="name">{{ store.data.主角.姓名 }}</span>
-        <span class="origin-badge"><span class="origin-label">出身</span>{{ store.data.主角.出身 }}</span>
+        <span class="origin-badge"><span class="origin-label">出身</span>{{ origin }}</span>
       </div>
       <div class="posture">{{ store.data.主角.状态.当前姿态 }}</div>
     </div>
     <div class="stats-row">
       <div class="stat-chip">
+        <span class="stat-label">欧元币</span>
         <span class="stat-icon">€$</span>
         <span class="stat-val eddies">{{ formatEddies(store.data.钱包.欧元币) }}</span>
       </div>
       <div class="stat-chip">
+        <span class="stat-label">声望</span>
         <i class="fa-solid fa-star"></i>
         <span class="stat-val rep">{{ store.data.钱包.街头声望 }}</span>
-        <span class="stat-label">/50</span>
+        <span class="stat-max">/50</span>
       </div>
       <div class="stat-chip" :class="honorClass">
+        <span class="stat-label">荣誉</span>
         <i class="fa-solid fa-scale-balanced"></i>
         <span class="stat-val">{{ store.data.钱包.荣誉值 > 0 ? '+' : '' }}{{ store.data.钱包.荣誉值 }}</span>
       </div>
       <div class="stat-chip wanted" :class="wantedClass">
+        <span class="stat-label">通缉</span>
         <i class="fa-solid fa-shield-halved"></i>
         <span class="stat-val">{{ store.data.主角.状态.通缉等级 }}</span>
       </div>
@@ -37,6 +41,12 @@
 import { useDataStore } from '../store';
 
 const store = useDataStore();
+
+/** 出身在 msg0 设定后不会变，直接从 msg0 读取避免后续楼层 fallback 到默认值 */
+const origin = computed(() => {
+  const msg0 = Mvu.getMvuData({ type: 'message', message_id: 0 });
+  return _.get(msg0, 'stat_data.主角.出身') || store.data.主角.出身;
+});
 
 function formatEddies(v: number): string {
   return v >= 10000 ? (v / 1000).toFixed(1) + 'K' : v.toLocaleString();
