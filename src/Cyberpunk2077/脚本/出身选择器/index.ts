@@ -153,9 +153,13 @@ async function 覆写出身(出身anchor: string, 风格anchor: string | null, �
     _.set(新stat, '主角.技能', _.cloneDeep(风格技能));
   }
   // 应用自定义装备包（仅自定义出身，且玩家在创建页生成成功）
+  console.info('[出身选择器] 自定义装备包 keys:', 自定义装备包 ? Object.keys(自定义装备包) : 'null');
   if (自定义装备包) {
+    console.info('[出身选择器] 装备包.装备栏 slots:', 自定义装备包.装备栏 ? Object.keys(自定义装备包.装备栏) : 'undefined');
+    console.info('[出身选择器] 装备包.义体栏 slots:', 自定义装备包.义体栏 ? Object.keys(自定义装备包.义体栏) : 'undefined');
     if (_.isPlainObject(自定义装备包.装备栏)) {
       _.set(新stat, '主角.装备栏', _.cloneDeep(自定义装备包.装备栏));
+      console.info('[出身选择器] 装备栏已设置');
     }
     if (_.isPlainObject(自定义装备包.义体栏) && !_.isEmpty(自定义装备包.义体栏)) {
       // 把生成的义体合并到空义体栏模板上（保留未填槽位为"空槽"）
