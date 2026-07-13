@@ -42,11 +42,8 @@ import { useDataStore } from '../store';
 
 const store = useDataStore();
 
-/** 出身在 msg0 设定后不会变，直接从 msg0 读取避免后续楼层 fallback 到默认值 */
-const origin = computed(() => {
-  const msg0 = Mvu.getMvuData({ type: 'message', message_id: 0 });
-  return _.get(msg0, 'stat_data.主角.出身') || store.data.主角.出身;
-});
+/** 出身直接读当前楼层 store.data（store 已绑定当前楼层，出身选择脚本已同步所有楼层） */
+const origin = computed(() => store.data.主角.出身);
 
 function formatEddies(v: number): string {
   return v >= 10000 ? (v / 1000).toFixed(1) + 'K' : v.toLocaleString();
