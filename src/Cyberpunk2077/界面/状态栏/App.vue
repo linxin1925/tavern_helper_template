@@ -13,6 +13,8 @@
         <StatusPanel v-else-if="activeTab === 'status'" key="status" />
         <QuestPanel v-else-if="activeTab === 'quest'" key="quest" />
         <CompanionPanel v-else-if="activeTab === 'companion'" key="companion" />
+        <PropertyPanel v-else-if="activeTab === 'property'" key="property" />
+        <VehiclePanel v-else-if="activeTab === 'vehicle'" key="vehicle" />
       </Transition>
     </div>
 
@@ -28,9 +30,11 @@ import CompanionPanel from './components/CompanionPanel.vue';
 import CyberwarePanel from './components/CyberwarePanel.vue';
 import EquipmentPanel from './components/EquipmentPanel.vue';
 import InventoryPanel from './components/InventoryPanel.vue';
+import PropertyPanel from './components/PropertyPanel.vue';
 import QuestPanel from './components/QuestPanel.vue';
 import StatusPanel from './components/StatusPanel.vue';
 import TabNav from './components/TabNav.vue';
+import VehiclePanel from './components/VehiclePanel.vue';
 import VitalBars from './components/VitalBars.vue';
 
 const tabs = [
@@ -41,6 +45,8 @@ const tabs = [
   { id: 'status', label: '状态', icon: 'fa-solid fa-globe' },
   { id: 'quest', label: '任务', icon: 'fa-solid fa-list-check' },
   { id: 'companion', label: '同伴', icon: 'fa-solid fa-users' },
+  { id: 'property', label: '房产', icon: 'fa-solid fa-house-chimney' },
+  { id: 'vehicle', label: '载具', icon: 'fa-solid fa-car-side' },
 ];
 
 const activeTab = useLocalStorage<string | null>('cyberpunk:active_tab', null);

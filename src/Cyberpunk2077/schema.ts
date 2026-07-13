@@ -267,6 +267,33 @@ const 同伴条目 = z
 /** 同伴列表（动态键，同伴名 -> 同伴条目） */
 const 同伴列表 = z.record(z.string().describe('同伴名'), 同伴条目).prefault({});
 
+/** 单个房产 */
+const 房产条目 = z
+  .object({
+    地址: z.string().prefault(''),
+    描述: z.string().prefault(''),
+    状态: z.string().prefault('良好'),
+    价值: z.coerce.number().prefault(0).transform(v => Math.max(0, Math.round(v))),
+  })
+  .prefault({});
+
+/** 房产列表（动态键，房产名 -> 房产条目） */
+const 房产 = z.record(z.string().describe('房产名'), 房产条目).prefault({});
+
+/** 单个载具 */
+const 载具条目 = z
+  .object({
+    类型: z.string().prefault('轿车'),
+    稀有度: z.enum(稀有度).prefault('普通'),
+    描述: z.string().prefault(''),
+    状态: z.string().prefault('良好'),
+    价值: z.coerce.number().prefault(0).transform(v => Math.max(0, Math.round(v))),
+  })
+  .prefault({});
+
+/** 载具列表（动态键，载具名 -> 载具条目） */
+const 载具 = z.record(z.string().describe('载具名'), 载具条目).prefault({});
+
 // ============================================================
 // 顶层 Schema
 // ============================================================
@@ -280,6 +307,8 @@ export const Schema = z
     关系网: 关系网,
     任务列表: 任务列表,
     同伴列表: 同伴列表,
+    房产: 房产,
+    载具: 载具,
   })
   .prefault({});
 
