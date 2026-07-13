@@ -230,7 +230,7 @@ const 主角 = z
   .object({
     姓名: z.string().prefault('V'),
     性别: z.string().prefault('未指定'),
-    出身: z.enum(出身).prefault('街头之子'),
+    出身: z.string().prefault('街头之子'),
     背景简述: z.string().prefault(''),
     属性: 主角属性,
     技能: 主角技能,
