@@ -276,14 +276,16 @@ async function 覆写出身(出身anchor: string, 风格anchor: string | null, �
   }
 
   // 4. 用完即清：避免装备包残留到下次新建会话时被错误复用
-  if (自定义装备包) {
-    try {
-      const chat_vars = getVariables({ type: 'chat' });
-      _.unset(chat_vars, '角色创建_自定义装备包');
-      replaceVariables(chat_vars, { type: 'chat' });
-    } catch (e) {
-      console.warn('[出身选择器] 清理装备包变量失败', e);
-    }
+  //    同时写入跨刷新持久标记：出身选择_已完成。chat 变量随 chat 文件持久化，
+  //    不受 MVU InitVar 重置 msg0 stat_data 的影响，是"本次聊天已完成出身选择"的可靠信号。
+  try {
+    const chat_vars = getVariables({ type: 'chat' });
+    if (自定义装备包) _.unset(chat_vars, '角色创建_自定义装备包');
+    _.set(chat_vars, '出身选择_已完成', true);
+    replaceVariables(chat_vars, { type: 'chat' });
+    console.info('[出身选择器] 已写入 chat 变量 出身选择_已完成=true（跨刷新持久）');
+  } catch (e) {
+    console.warn('[出身选择器] 写入 chat 变量失败', e);
   }
 
   console.info(`[出身选择器] 已覆写出身 ${出身anchor}${风格anchor ? ' + 战斗风格 ' + 风格anchor : ''}${自定义装备包 ? ' + 自定义装备包' : ''}，并修复了 ${latest_id} 个后续楼层`);
@@ -291,12 +293,17 @@ async function 覆写出身(出身anchor: string, 风格anchor: string | null, �
 
 /** 主入口：玩家发送消息后处理 */
 async function 处理玩家消息(message_id: number): Promise<void> {
-  // 只处理第 1 楼（玩家选出身的回复）
-  if (message_id !== 1) {
-    return;
-  }
+  if (message_id < 1) return;
 
-  // 防重入：如果第 0 楼已经标记选定过，直接跳过
+  // 已选定则跳过（双保险：chat 变量持久标记 + msg0 $flag 运行时标记）
+  // chat 变量是跨刷新持久的，刷新页面/重开旧聊天都不会丢，不受 MVU InitVar 重置影响
+  try {
+    const chat_vars = getVariables({ type: 'chat' });
+    if (_.get(chat_vars, '出身选择_已完成') === true) {
+      解绑所有监听();
+      return;
+    }
+  } catch (e) { /* ignore */ }
   const old_data = Mvu.getMvuData({ type: 'message', message_id: 0 });
   if (_.get(old_data, 'stat_data.$flag.出身已选定') === true) {
     console.info('[出身选择器] 出身已选定，跳过');
@@ -304,7 +311,7 @@ async function 处理玩家消息(message_id: number): Promise<void> {
   }
 
   // 取出玩家发送的内容
-  const messages = getChatMessages(1, { role: 'user' });
+  const messages = getChatMessages(message_id, { role: 'user' });
   if (messages.length === 0) {
     return;
   }
@@ -329,6 +336,32 @@ async function 处理玩家消息(message_id: number): Promise<void> {
     ? `出身已设定为「${出身结果.显示名}」，战斗风格「${风格结果.显示名}」`
     : `出身已设定为「${出身结果.显示名}」`;
   toastr.success(提示文, '出身选择器', { timeOut: 4000 });
+
+  // 应用成功后立即解绑所有事件监听，脚本从此不介入后续 AI 回复
+  // （避免 msg0 $flag 被 MVU 框架内部机制重置后，脚本二次触发覆盖历史楼层为默认值）
+  解绑所有监听();
+}
+
+// ============================================================
+// 解绑监听（具名回调，保存引用以便应用完出身后解绑）
+// ============================================================
+let msg_sent_handler: ((id: number) => void) | null = null;
+let var_update_handler: ((vars: any) => void) | null = null;
+
+function 解绑所有监听(): void {
+  try {
+    if (msg_sent_handler) {
+      eventRemoveListener(tavern_events.MESSAGE_SENT, msg_sent_handler);
+      msg_sent_handler = null;
+    }
+    if (var_update_handler) {
+      eventRemoveListener(Mvu.events.VARIABLE_UPDATE_ENDED, var_update_handler);
+      var_update_handler = null;
+    }
+    console.info('[出身选择器] 已解绑所有事件监听，脚本进入休眠');
+  } catch (e) {
+    console.warn('[出身选择器] 解绑监听失败', e);
+  }
 }
 
 // ============================================================
@@ -337,13 +370,24 @@ async function 处理玩家消息(message_id: number): Promise<void> {
 $(async () => {
   await waitGlobalInitialized('Mvu');
 
-  eventOn(tavern_events.MESSAGE_SENT, message_id => {
+  // 加载时先查 chat 变量的持久标记：旧聊天/刷新场景下已完成 -> 直接休眠不绑监听
+  // chat 变量随 chat 文件持久化，不受 MVU InitVar 重置影响
+  try {
+    const chat_vars = getVariables({ type: 'chat' });
+    if (_.get(chat_vars, '出身选择_已完成') === true) {
+      console.info('[出身选择器] chat 变量显示出身选择已完成，脚本不绑监听直接休眠');
+      return;
+    }
+  } catch (e) { /* ignore, 走后续流程 */ }
+
+  msg_sent_handler = message_id => {
     errorCatched(处理玩家消息)(message_id).catch(err => console.error('[出身选择器]', err));
-  });
+  };
+  eventOn(tavern_events.MESSAGE_SENT, msg_sent_handler);
 
   // 后置保护：在每次变量更新结束后，如果出身已选定但装备仍为默认空值，
   // 则从 msg0 的 stat_data 继承装备（防止 race condition 导致 AI 楼层丢失装备）
-  eventOn(Mvu.events.VARIABLE_UPDATE_ENDED, variables => {
+  var_update_handler = variables => {
     const msg0_data = Mvu.getMvuData({ type: 'message', message_id: 0 });
     if (_.get(msg0_data, 'stat_data.$flag.出身已选定') !== true) return;
 
@@ -393,7 +437,18 @@ $(async () => {
       const merged = { ..._.cloneDeep(src_relations), ...cur_relations };
       _.set(variables, 'stat_data.关系网', merged);
     }
-  });
+  };
+  eventOn(Mvu.events.VARIABLE_UPDATE_ENDED, var_update_handler);
 
-  console.info('[出身选择器] 已加载（含战斗风格识别）');
+  // 兜底：msg0 $flag 也在（切开场白等未走完 applyOrigin 但已有标记的场景）-> 也解绑
+  try {
+    const m0 = Mvu.getMvuData({ type: 'message', message_id: 0 });
+    if (_.get(m0, 'stat_data.$flag.出身已选定') === true) {
+      解绑所有监听();
+      console.info('[出身选择器] msg0 $flag 显示出身已选定，脚本直接进入休眠');
+      return;
+    }
+  } catch (e) { /* ignore */ }
+
+  console.info('[出身选择器] 已加载（新聊天，等待玩家选择出身）');
 });
